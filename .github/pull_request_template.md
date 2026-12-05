@@ -1,8 +1,6 @@
-# Release vX.X.X
+# Summary
 
-## Changes
-
-Please briefly describe the main changes included in this release:
+Please briefly describe the changes in this pull request:
 
 - [ ] New features/fixes description
 - [ ] Dependency updates description
@@ -10,10 +8,8 @@ Please briefly describe the main changes included in this release:
 
 ## Checklist
 
-- [ ] Updated `CHANGELOG.md`
-- [ ] All tests passed
+- [ ] All checks passed
 - [ ] Necessary documentation updated
-- [ ] Version number correctly bumped
 - [ ] Linked to relevant Issue/discussion (if any)
 
 ## Related Links
