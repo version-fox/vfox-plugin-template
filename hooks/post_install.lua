@@ -6,7 +6,9 @@ function PLUGIN:PostInstall(ctx)
     local rootPath = ctx.rootPath
     local sdkInfo = ctx.sdkInfo["sdk-name"]
     local path = sdkInfo.path
+    --- The version, or the name of the copy for `vfox install --as`
     local version = sdkInfo.version
     local name = sdkInfo.name
+    --- The `note` returned by PreInstall, unchanged [optional]
     local note = sdkInfo.note
 end
