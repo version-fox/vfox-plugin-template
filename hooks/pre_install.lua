@@ -10,6 +10,8 @@ function PLUGIN:PreInstall(ctx)
         version = "xxx",
         --- remote URL or local file path [optional]
         url = "xxx",
+        --- note information [optional], passed unchanged to PostInstall as sdkInfo.note
+        note = "xxx",
         --- SHA256 checksum [optional]
         sha256 = "xxx",
         --- md5 checksum [optional]
