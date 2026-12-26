@@ -6,7 +6,9 @@ function PLUGIN:PostInstall(ctx)
     local rootPath = ctx.rootPath
     local sdkInfo = ctx.sdkInfo["sdk-name"]
     local path = sdkInfo.path
+    --- Installed name: the resolved release, or the copy name from --as
     local version = sdkInfo.version
     local name = sdkInfo.name
-    local note = sdkInfo.note
+    --- Resolved release, when PreInstall returns it as note
+    local resolvedVersion = sdkInfo.note
 end
