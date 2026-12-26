@@ -8,6 +8,8 @@ function PLUGIN:PreInstall(ctx)
     return {
         --- Version number
         version = "xxx",
+        --- Resolved release passed unchanged to PostInstall as sdkInfo.note [optional]
+        note = "xxx",
         --- remote URL or local file path [optional]
         url = "xxx",
         --- SHA256 checksum [optional]
