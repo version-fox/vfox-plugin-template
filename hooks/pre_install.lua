@@ -8,7 +8,8 @@ function PLUGIN:PreInstall(ctx)
     return {
         --- Version number
         version = "xxx",
-        --- Resolved release passed unchanged to PostInstall as sdkInfo.note [optional]
+        --- Resolved release passed unchanged to PostInstall as sdkInfo.note [optional],
+        --- vfox 1.0.2 and later; raise PLUGIN.minRuntimeVersion when relying on it
         note = "xxx",
         --- remote URL or local file path [optional]
         url = "xxx",

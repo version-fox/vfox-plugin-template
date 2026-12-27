@@ -9,6 +9,7 @@ function PLUGIN:PostInstall(ctx)
     --- Installed name: the resolved release, or the copy name from --as
     local version = sdkInfo.version
     local name = sdkInfo.name
-    --- Resolved release, when PreInstall returns it as note
-    local resolvedVersion = sdkInfo.note
+    --- Resolved release when PreInstall returns it as note (vfox 1.0.2 and later);
+    --- an empty string when PreInstall returns no note. Raise PLUGIN.minRuntimeVersion when using it.
+    local note = sdkInfo.note
 end
