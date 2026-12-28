@@ -98,22 +98,6 @@ function PLUGIN:Detect(ctx)
         return file_exists(dir .. "/bin/" .. binary) or file_exists(dir .. "/" .. binary)
     end
 
-    local function sdk_dir(dir)
-        if is_windows() then
-            if file_exists(dir .. "\\" .. binary .. ".exe") then
-                return dir
-            end
-            if file_exists(dir .. "\\bin\\" .. binary .. ".exe") then
-                return dir .. "\\bin"
-            end
-            return dir
-        end
-        if file_exists(dir .. "/bin/" .. binary) then
-            return dir
-        end
-        return dir
-    end
-
     local function add(dir, version, note)
         if type(dir) ~= "string" or dir == "" or seen[dir] then
             return
@@ -122,7 +106,7 @@ function PLUGIN:Detect(ctx)
             return
         end
         seen[dir] = true
-        table.insert(found, { version = version, path = sdk_dir(dir), note = note })
+        table.insert(found, { version = version, path = dir, note = note })
     end
 
     local function add_home(dir, note)
