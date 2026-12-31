@@ -78,3 +78,24 @@ check(
     "C:\\Local\\mise\\installs\\mytool"
 )
 check("linux", {})
+
+-- These values reach the plugin literally, without shell expansion.
+check(
+    "linux",
+    { HOME = "/home/dev", MISE_DATA_DIR = "~/md" },
+    "/home/dev/md/installs/mytool",
+    "/home/dev/.asdf/installs/mytool"
+)
+check(
+    "linux",
+    { HOME = "/home/dev", MISE_DATA_DIR = "", XDG_DATA_HOME = "~/.local/share" },
+    "/home/dev/.local/share/mise/installs/mytool",
+    "/home/dev/.asdf/installs/mytool"
+)
+check(
+    "windows",
+    { USERPROFILE = "C:\\User", MISE_DATA_DIR = "~/tools/md" },
+    "C:\\User\\tools\\md\\installs\\mytool",
+    "C:\\User/.asdf/installs/mytool"
+)
+check("linux", { MISE_DATA_DIR = "~/md" }, "~/md/installs/mytool")
