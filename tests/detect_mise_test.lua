@@ -98,4 +98,10 @@ check(
     "C:\\User\\tools\\md\\installs\\mytool",
     "C:\\User/.asdf/installs/mytool"
 )
+check(
+    "windows",
+    { HOME = "D:\\other", USERPROFILE = "C:\\User", MISE_DATA_DIR = "~/md" },
+    "C:\\User\\md\\installs\\mytool",
+    "D:\\other/.asdf/installs/mytool"
+)
 check("linux", { MISE_DATA_DIR = "~/md" }, "~/md/installs/mytool")
