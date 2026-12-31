@@ -15,6 +15,47 @@ local function is_windows()
     return RUNTIME ~= nil and RUNTIME.osType == "windows"
 end
 
+local function env_dir(name)
+    local value = os.getenv(name)
+    if value ~= "" then
+        return value
+    end
+end
+
+-- list_names quotes its argument, so expand a literal ~/ here as mise does.
+local function expand_home(path, home, sep)
+    local prefix = path:sub(1, 2)
+    if prefix ~= "~/" and prefix ~= "~" .. sep then
+        return path
+    end
+    if is_windows() then
+        home = env_dir("USERPROFILE") or home
+    end
+    if home == "" then
+        return path
+    end
+    local rest = path:sub(3):gsub("/", sep)
+    return rest == "" and home or home .. sep .. rest
+end
+
+local function mise_data_dir(home, sep)
+    local data_dir = env_dir("MISE_DATA_DIR")
+    if data_dir then
+        return expand_home(data_dir, home, sep)
+    end
+    local data_home = env_dir("XDG_DATA_HOME")
+    if data_home then
+        return expand_home(data_home, home, sep) .. sep .. "mise"
+    end
+    if is_windows() then
+        local local_app_data = env_dir("LOCALAPPDATA")
+        return local_app_data and local_app_data .. "\\mise"
+    end
+    if home ~= "" then
+        return home .. "/.local/share/mise"
+    end
+end
+
 local function trim(value)
     return (value:gsub("^%s+", ""):gsub("%s+$", ""))
 end
@@ -133,13 +174,18 @@ function PLUGIN:Detect(ctx)
         end
     end
 
+    -- Version managers keep one directory per version here; adapt the
+    -- paths to the managers your users have.
     local home = os.getenv("HOME") or os.getenv("USERPROFILE") or ""
-    if home ~= "" then
-        -- Version managers keep one directory per version here; adapt the
-        -- paths to the managers your users have.
-        for _, name in ipairs(list_names(home .. "/.local/share/mise/installs/mytool")) do
-            add_home(home .. "/.local/share/mise/installs/mytool/" .. name, "installed by mise")
+    local sep = is_windows() and "\\" or "/"
+    local mise = mise_data_dir(home, sep)
+    if mise then
+        local installs = mise .. sep .. "installs" .. sep .. "mytool"
+        for _, name in ipairs(list_names(installs)) do
+            add_home(installs .. sep .. name, "installed by mise")
         end
+    end
+    if home ~= "" then
         for _, name in ipairs(list_names(home .. "/.asdf/installs/mytool")) do
             add_home(home .. "/.asdf/installs/mytool/" .. name, "installed by asdf")
         end
