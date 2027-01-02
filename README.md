@@ -8,7 +8,9 @@ validation and publishing workflows.
 1. [Generate a repository](https://github.com/version-fox/vfox-plugin-template/generate)
    from this template.
 2. Configure the plugin name, homepage, description and other fields in
-   [metadata.lua](metadata.lua). Set `PLUGIN.manifestUrl` to your own repository's
+   [metadata.lua](metadata.lua). Start `PLUGIN.name` with an ASCII letter and use
+   only ASCII letters, digits, `_` and `-`.
+   Set `PLUGIN.manifestUrl` to your own repository's
    `releases/download/manifest/manifest.json` address, or remove it if your plugin
    will be distributed through the global registry.
 3. Implement the hooks using the [plugin development guide](https://vfox.dev/plugins/create/howto.html).
@@ -31,7 +33,8 @@ The shared PR check validates metadata, required hooks and Lua 5.1 syntax.
 Repositories with `stylua.toml` also receive a read-only format check after the
 shared tool release containing that check is published. Existing plugins can opt
 in by adding this configuration and formatting their Lua files together.
-Plugin behavior tests remain separate from syntax and style checks.
+Run `vfox plugin test .` from the repository root to check the hooks separately.
+You can run it before changing the example name.
 
 ## Publish a plugin
 
