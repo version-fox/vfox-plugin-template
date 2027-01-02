@@ -1,4 +1,3 @@
--- Set PLUGIN.name in metadata.lua to a valid plugin name, then run vfox plugin test .
 local test = require("vfox.test")
 local plugin = test.load()
 

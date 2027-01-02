@@ -3,7 +3,7 @@ PLUGIN = {}
 
 --- !!! MUST BE SET !!!
 --- Plugin name
-PLUGIN.name = "your plugin name"
+PLUGIN.name = "your-plugin-name"
 --- Plugin version
 PLUGIN.version = "0.0.3"
 --- Plugin homepage
